@@ -3640,9 +3640,7 @@ def build_config(
             ### need make dimuon pair from Higgs and pair from Z
             
             event.Flag_ZZVeto,
-            event.Flag_BaseMuonInDimuonVeto,
             # Higgs p4
-            event.HiggsToDiMuonPair_p4_4m,
             event.ZToDiMuonPair_p4_4m,
             # Z p4
             ###
@@ -3733,7 +3731,7 @@ def build_config(
             fsrphoton.subleadingmuon_FsrPhoton_phi,
             fsrphoton.subleadingmuon_FsrPhoton_dROverEt2,
             fsrphoton.subleadingmuon_FsrPhoton_relIso03,
-            event.HiggsToDiMuonPair_p4,
+            event.HiggsToDiMuonPair_p4_4m,
         ],
     )
     configuration.add_producers(
@@ -4636,7 +4634,6 @@ def build_config(
             q.id_wgt_mu_dxydz3dsip_4,
 
             # q.iso_wgt_mu_4_below15,
-            q.Flag_BaseMuonInDimuonVeto,
         ],
     )
     configuration.add_outputs(

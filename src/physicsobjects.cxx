@@ -563,62 +563,6 @@ ROOT::RDF::RNode HiggsToDiMuonPairCollection(ROOT::RDF::RNode df, const std::str
         df.Define(outputname, dimuon_calc_p4byPt, {particle_pts, particle_etas, particle_phis, particle_masses, dimuons_index});
     return df1;
 }
-ROOT::RDF::RNode FSR_Recovery_dimuon(ROOT::RDF::RNode df, const std::string &new_4vec, const std::string &ini_4vec,
-                              const std::string &photon1_pt, const std::string &photon1_eta, const std::string &photon1_phi,
-                              const std::string &photon2_pt, const std::string &photon2_eta, const std::string &photon2_phi) {
-    auto newP4_withFSR = [] (const ROOT::Math::PtEtaPhiMVector &ini_4vec,
-                             const float &photon1_pt, const float &photon1_eta, const float &photon1_phi,
-                             const float &photon2_pt, const float &photon2_eta, const float &photon2_phi) {
-        ROOT::Math::PtEtaPhiMVector photon1;
-        ROOT::Math::PtEtaPhiMVector photon2;
-        ROOT::Math::PtEtaPhiMVector newP4;
-        if (photon1_pt > 0){
-            photon1 = ROOT::Math::PtEtaPhiMVector(photon1_pt, photon1_eta, photon1_phi, 0);
-        }
-        else{
-            photon1 = ROOT::Math::PtEtaPhiMVector(0, 0, 0, 0);
-        }
-
-        if (photon2_pt > 0) {
-            photon2 = ROOT::Math::PtEtaPhiMVector(photon2_pt, photon2_eta, photon2_phi, 0);
-        }
-        else {
-            photon2 = ROOT::Math::PtEtaPhiMVector(0, 0, 0, 0);
-        }
-        
-        if (ini_4vec.pt() < 0) {
-            return ini_4vec;
-        }
-        else {
-            newP4 = photon1 + photon2 + ini_4vec;
-            return newP4;
-        }
-        
-    };
-    auto df1 = 
-        df.Define(new_4vec, newP4_withFSR, {ini_4vec, photon1_pt, photon1_eta, photon1_phi, photon2_pt, photon2_eta, photon2_phi});
-    return df1;
-}
-ROOT::RDF::RNode FSR_Recovery_singlemuon(ROOT::RDF::RNode df, const std::string &new_4vec, const std::string &ini_4vec,
-                              const std::string &photon_pt, const std::string &photon_eta, const std::string &photon_phi) {
-    auto newP4_withFSR = [] (const ROOT::Math::PtEtaPhiMVector &ini_4vec,
-                             const float &photon_pt, const float &photon_eta, const float &photon_phi) {
-        ROOT::Math::PtEtaPhiMVector photon;
-        ROOT::Math::PtEtaPhiMVector newP4;
-        if (photon_pt > 0 ){
-            photon = ROOT::Math::PtEtaPhiMVector(photon_pt, photon_eta, photon_phi, 0);
-        }
-        else{
-            photon = ROOT::Math::PtEtaPhiMVector(0, 0, 0, 0);
-        }
-
-        newP4 = photon + ini_4vec;
-        return newP4;
-    };
-    auto df1 = 
-        df.Define(new_4vec, newP4_withFSR, {ini_4vec, photon_pt, photon_eta, photon_phi});
-    return df1;
-}
 ///
 ///
 ROOT::RDF::RNode DiMuonFromZVeto(ROOT::RDF::RNode df, const std::string &outputname,
@@ -1064,6 +1008,113 @@ ROOT::RDF::RNode HiggsAndZFourMuonsCollection(ROOT::RDF::RNode df, const std::st
     return df1;
 }
 
+// ROOT::RDF::RNode HiggsAndZFourMuonsCollectionSR(ROOT::RDF::RNode df, const std::string &outputname,
+//                                  const std::string &particle_pts,
+//                                  const std::string &particle_etas,
+//                                  const std::string &particle_phis,
+//                                  const std::string &particle_masses,
+//                                  const std::string &particle_charges,
+//                                  const std::string &basemuons_index, 
+//                                  const std::string &goodmuons_index) {
+//     auto pair_calc_p4 = [](const ROOT::RVec<float> &particle_pts,
+//                                const ROOT::RVec<float> &particle_etas,
+//                                const ROOT::RVec<float> &particle_phis,
+//                                const ROOT::RVec<float> &particle_masses,
+//                                const ROOT::RVec<int> &particle_charges,
+//                                const ROOT::RVec<int> &basemuons_index,
+//                                const ROOT::RVec<int> &goodmuons_index) {
+//                                 std::vector<ROOT::Math::PtEtaPhiMVector> p4;
+//                                 for (unsigned int k = 0; k < (int)basemuons_index.size(); ++k) {
+//                                     try {
+//                                         p4.push_back(ROOT::Math::PtEtaPhiMVector(particle_pts.at(basemuons_index[k]),  ///basemuons_index[k] points to the base muon index k
+//                                                                          particle_etas.at(basemuons_index[k]),          // k = 0, points to basemuon_index[0]
+//                                                                          particle_phis.at(basemuons_index[k]),          // k ,points to basemuon_index[k]
+//                                                                          particle_masses.at(basemuons_index[k])));      // index what I want is basemuon_index[k] k,i or j
+//                                     } catch (const std::out_of_range &e) {
+//                                         p4.push_back(ROOT::Math::PtEtaPhiMVector(default_float, default_float,default_float, default_float));
+//                                     }
+//                                 }
+//                                 int index1 = -1, index2 = -1, index3 = -1, index4 = -1;
+//                                 float min_mass_diff = 999999.0;
+//                                 for (unsigned int i = 0; i < p4.size(); ++i) {
+//                                     for (unsigned int j = i + 1; j < p4.size(); ++j) {
+//                                         int pair1_index1 = i;
+//                                         int pair1_index2 = j;
+//                                         int pair2_index1 = -1, pair2_index2 = -1;
+//                                         for (unsigned int k = 0; k < p4.size(); ++k) {
+//                                             if (k != i && k != j) {
+//                                                 if (pair2_index1 == -1) {
+//                                                     pair2_index1 = k;
+//                                                 } else {
+//                                                     pair2_index2 = k;
+//                                                 }
+//                                             }
+//                                         }
+//                                         if (p4[pair1_index1].pt() < 0.0 || p4[pair1_index2].pt() < 0.0 
+//                                         || p4[pair2_index1].pt() < 0.0 || p4[pair2_index2].pt() < 0.0) {
+//                                             continue;
+//                                         }
+//                                         /// need SFOS
+//                                         if ( particle_charges[basemuons_index[pair1_index1]] + particle_charges[basemuons_index[pair1_index2]] != 0 ) {
+//                                             continue;
+//                                         }
+//                                         if ( particle_charges[basemuons_index[pair2_index1]] + particle_charges[basemuons_index[pair2_index2]] != 0 ) {
+//                                             continue;
+//                                         }
+//                                         /// two muon mass and the other two muon
+//                                         float dimuon_mass_1 = (p4[pair1_index1] + p4[pair1_index2]).mass();
+//                                         float dimuon_mass_2 = (p4[pair2_index1] + p4[pair2_index2]).mass();
+//                                         ///
+//                                         /// Another, if two pairs both in Z window, return {-1,-1,-1,-1} at once
+//                                         if ( dimuon_mass_1 > 81 && dimuon_mass_1 < 101 ) {
+//                                             if (dimuon_mass_2 > 81 && dimuon_mass_2 < 101) {
+//                                                 return ROOT::RVec<int> {-1,-1,-1,-1};
+//                                             }
+//                                         }
+//                                         ///
+//                                         /// this if can select one pair in Higgs and another in Z
+//                                         if ( dimuon_mass_1 > 110 && dimuon_mass_1 < 150 ) {
+//                                             if (dimuon_mass_2 > 81 && dimuon_mass_2 < 101) {
+//                                                 /// require 2 H candidate muons must be in goodmuons_index, otherwise continue
+//                                                 if (std::find(goodmuons_index.begin(), goodmuons_index.end(), basemuons_index[pair1_index1]) == goodmuons_index.end() ||
+//                                                     std::find(goodmuons_index.begin(), goodmuons_index.end(), basemuons_index[pair1_index2]) == goodmuons_index.end()) {
+//                                                     index1 = 0, index2 = 0, index3 = 0, index4 = 0;
+//                                                     continue;
+//                                                 }
+//                                                 /// need Z cand pair close to 91
+//                                                 /// the first time will always be true in below if
+//                                                 /// this if can select the ZCand which dimuon mass closer to 91 GeV
+//                                                 if ( fabs(dimuon_mass_2 - 91) < fabs( min_mass_diff -91 ) ) {
+//                                                     min_mass_diff = dimuon_mass_2;
+//                                                     /// pt ordering
+//                                                     if ( p4[pair1_index1].pt() > p4[pair1_index2].pt() ) {
+//                                                         index1 = basemuons_index[pair1_index1];
+//                                                         index2 = basemuons_index[pair1_index2];
+//                                                     } else {
+//                                                         index1 = basemuons_index[pair1_index2];
+//                                                         index2 = basemuons_index[pair1_index1];
+//                                                     }
+//                                                     if ( p4[pair2_index1].pt() > p4[pair2_index2].pt() ) {
+//                                                         index3 = basemuons_index[pair2_index1];
+//                                                         index4 = basemuons_index[pair2_index2];
+//                                                     } else {
+//                                                         index3 = basemuons_index[pair2_index2];
+//                                                         index4 = basemuons_index[pair2_index1];
+//                                                     }
+//                                                 }
+//                                             }
+//                                         }
+//                                     }
+//                                 }
+//                                 /// if no two pairs both in Z window among all the loop, return the four goodmuons index
+//                                 ROOT::RVec<int> fourmuons_idx = {index1, index2, index3, index4};
+//                                 return fourmuons_idx;
+//                             };
+//     auto df1 = 
+//         df.Define(outputname, pair_calc_p4, {particle_pts, particle_etas, particle_phis, particle_masses, particle_charges, basemuons_index, goodmuons_index});
+//     return df1;
+// }
+
 ROOT::RDF::RNode HiggsAndZFourMuonsCollectionSR(ROOT::RDF::RNode df, const std::string &outputname,
                                  const std::string &particle_pts,
                                  const std::string &particle_etas,
@@ -1092,6 +1143,7 @@ ROOT::RDF::RNode HiggsAndZFourMuonsCollectionSR(ROOT::RDF::RNode df, const std::
                                 }
                                 int index1 = -1, index2 = -1, index3 = -1, index4 = -1;
                                 float min_mass_diff = 999999.0;
+                                float min_pt = 0.0;
                                 for (unsigned int i = 0; i < p4.size(); ++i) {
                                     for (unsigned int j = i + 1; j < p4.size(); ++j) {
                                         int pair1_index1 = i;
@@ -1120,6 +1172,8 @@ ROOT::RDF::RNode HiggsAndZFourMuonsCollectionSR(ROOT::RDF::RNode df, const std::
                                         /// two muon mass and the other two muon
                                         float dimuon_mass_1 = (p4[pair1_index1] + p4[pair1_index2]).mass();
                                         float dimuon_mass_2 = (p4[pair2_index1] + p4[pair2_index2]).mass();
+
+                                        float dimuon_pt_1 = (p4[pair1_index1] + p4[pair1_index2]).pt();
                                         ///
                                         /// Another, if two pairs both in Z window, return {-1,-1,-1,-1} at once
                                         if ( dimuon_mass_1 > 81 && dimuon_mass_1 < 101 ) {
@@ -1130,33 +1184,25 @@ ROOT::RDF::RNode HiggsAndZFourMuonsCollectionSR(ROOT::RDF::RNode df, const std::
                                         ///
                                         /// this if can select one pair in Higgs and another in Z
                                         if ( dimuon_mass_1 > 110 && dimuon_mass_1 < 150 ) {
-                                            if (dimuon_mass_2 > 81 && dimuon_mass_2 < 101) {
-                                                /// require 2 H candidate muons must be in goodmuons_index, otherwise continue
-                                                if (std::find(goodmuons_index.begin(), goodmuons_index.end(), basemuons_index[pair1_index1]) == goodmuons_index.end() ||
-                                                    std::find(goodmuons_index.begin(), goodmuons_index.end(), basemuons_index[pair1_index2]) == goodmuons_index.end()) {
-                                                    index1 = 0, index2 = 0, index3 = 0, index4 = 0;
-                                                    continue;
+                                            if (std::find(goodmuons_index.begin(), goodmuons_index.end(), basemuons_index[pair1_index1]) == goodmuons_index.end() ||
+                                                std::find(goodmuons_index.begin(), goodmuons_index.end(), basemuons_index[pair1_index2]) == goodmuons_index.end()) {
+                                                continue;
+                                            }
+                                            if (dimuon_pt_1 > min_pt) {
+                                                min_pt = dimuon_pt_1;
+                                                if ( p4[pair1_index1].pt() > p4[pair1_index2].pt() ) {
+                                                    index1 = basemuons_index[pair1_index1];
+                                                    index2 = basemuons_index[pair1_index2];
+                                                } else {
+                                                    index1 = basemuons_index[pair1_index2];
+                                                    index2 = basemuons_index[pair1_index1];
                                                 }
-                                                /// need Z cand pair close to 91
-                                                /// the first time will always be true in below if
-                                                /// this if can select the ZCand which dimuon mass closer to 91 GeV
-                                                if ( fabs(dimuon_mass_2 - 91) < fabs( min_mass_diff -91 ) ) {
-                                                    min_mass_diff = dimuon_mass_2;
-                                                    /// pt ordering
-                                                    if ( p4[pair1_index1].pt() > p4[pair1_index2].pt() ) {
-                                                        index1 = basemuons_index[pair1_index1];
-                                                        index2 = basemuons_index[pair1_index2];
-                                                    } else {
-                                                        index1 = basemuons_index[pair1_index2];
-                                                        index2 = basemuons_index[pair1_index1];
-                                                    }
-                                                    if ( p4[pair2_index1].pt() > p4[pair2_index2].pt() ) {
-                                                        index3 = basemuons_index[pair2_index1];
-                                                        index4 = basemuons_index[pair2_index2];
-                                                    } else {
-                                                        index3 = basemuons_index[pair2_index2];
-                                                        index4 = basemuons_index[pair2_index1];
-                                                    }
+                                                if ( p4[pair2_index1].pt() > p4[pair2_index2].pt() ) {
+                                                    index3 = basemuons_index[pair2_index1];
+                                                    index4 = basemuons_index[pair2_index2];
+                                                } else {
+                                                    index3 = basemuons_index[pair2_index2];
+                                                    index4 = basemuons_index[pair2_index1];
                                                 }
                                             }
                                         }
