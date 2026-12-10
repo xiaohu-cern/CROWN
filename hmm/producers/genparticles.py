@@ -328,3 +328,29 @@ lhe_NpNLO_output = Producer(
     output=[q.lhe_NpNLO],
     scopes=["global"]
 )
+Gen_cosThetaStar = Producer(
+    name="Gen_cosThetaStar",
+    call="genmatching::Gen_cosThetaStar({df}, {output}, {input})",
+    output=[q.genCosTheta],
+    input=[
+        nanoAOD.LHEPart_pdgId,
+        nanoAOD.LHEPart_pt,
+        nanoAOD.LHEPart_eta,
+        nanoAOD.LHEPart_phi,
+        nanoAOD.LHEPart_mass,
+    ],
+    scopes=["mmmm", "eemm", "mmmm", "eemm", "m2m", "e2m"]
+)
+Gen_ZZMass = Producer(
+    name="Gen_ZZMass",
+    call="genmatching::Gen_ZZMass({df}, {output}, {input})",
+    output=[q.genZZMass],
+    input=[
+        nanoAOD.LHEPart_pdgId,
+        nanoAOD.LHEPart_pt,
+        nanoAOD.LHEPart_eta,
+        nanoAOD.LHEPart_phi,
+        nanoAOD.LHEPart_mass,
+    ],
+    scopes=["mmmm", "eemm", "m2m", "e2m"]
+)

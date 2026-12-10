@@ -9,6 +9,8 @@
 #include <Math/Vector4D.h>
 #include <Math/VectorUtil.h>
 #include <cmath>
+#include "TVector3.h"
+#include "TLorentzVector.h"
 typedef std::bitset<20> IntBits;
 
 enum class GenMatchingCode : int {
@@ -24,6 +26,112 @@ enum class GenMatchingCode : int {
 };
 
 namespace genmatching {
+
+#include <ROOT/RVec.hxx>
+#include <Math/Vector4D.h>
+#include <Math/Boost.h>
+#include <cmath>
+
+ROOT::RDF::RNode Gen_cosThetaStar(ROOT::RDF::RNode df, const std::string &cosThetaStar,
+                            const std::string &LHEPart_pdgId,
+                            const std::string &LHEPart_pt, const std::string &LHEPart_eta,
+                            const std::string &LHEPart_phi, const std::string &LHEPart_mass) {
+    using P4 = TLorentzVector;
+
+    auto calculateCosThetaStar = [] (const ROOT::RVec<Int_t>& pdgIds,
+                                     const ROOT::RVec<Float_t>& pts,
+                                     const ROOT::RVec<Float_t>& etas,
+                                     const ROOT::RVec<Float_t>& phis,
+                                     const ROOT::RVec<Float_t>& masses) {
+        int z1_idx = -1;
+        int z2_idx = -1;
+        int nZ = 0;
+
+        // Find exactly two Z bosons
+        for (size_t i = 0; i < pdgIds.size(); ++i) {
+            if (std::abs(pdgIds[i]) == 23) {
+                if (nZ == 0) z1_idx = i;
+                if (nZ == 1) z2_idx = i;
+                nZ++;
+            }
+        }
+
+        if (nZ != 2)
+            return 0.0;
+
+        // Construct Z four-momenta
+        P4 z1, z2, zz;
+        z1.SetPtEtaPhiM(pts[z1_idx], etas[z1_idx],
+              phis[z1_idx], masses[z1_idx]);
+
+        z2.SetPtEtaPhiM(pts[z2_idx], etas[z2_idx],
+              phis[z2_idx], masses[z2_idx]);
+
+        // ZZ system
+        zz = z1 + z2;
+
+        // Boost Z1 into ZZ rest frame
+        TVector3 beta = zz.BoostVector();
+        beta = -beta; // Invert the boost direction
+        z1.Boost(beta);
+        const double p = z1.P();
+
+        if (p < 1.e-10)
+            return 0.0;
+
+        return std::abs(z1.Pz() / p);
+    };
+
+    return df.Define(cosThetaStar, calculateCosThetaStar,
+                    {LHEPart_pdgId, LHEPart_pt, LHEPart_eta, LHEPart_phi, LHEPart_mass});
+}
+
+ROOT::RDF::RNode Gen_ZZMass(ROOT::RDF::RNode df, const std::string &genZZMass,
+                            const std::string &LHEPart_pdgId,
+                            const std::string &LHEPart_pt, const std::string &LHEPart_eta,
+                            const std::string &LHEPart_phi, const std::string &LHEPart_mass) {
+    using P4 = TLorentzVector;
+
+    auto calculateCosThetaStar = [] (const ROOT::RVec<Int_t>& pdgIds,
+                                     const ROOT::RVec<Float_t>& pts,
+                                     const ROOT::RVec<Float_t>& etas,
+                                     const ROOT::RVec<Float_t>& phis,
+                                     const ROOT::RVec<Float_t>& masses) {
+        int z1_idx = -1;
+        int z2_idx = -1;
+        int nZ = 0;
+
+        // Find exactly two Z bosons
+        for (size_t i = 0; i < pdgIds.size(); ++i) {
+            if (std::abs(pdgIds[i]) == 23) {
+                if (nZ == 0) z1_idx = i;
+                if (nZ == 1) z2_idx = i;
+                nZ++;
+            }
+        }
+
+        if (nZ != 2)
+            return 0.0;
+
+        // Construct Z four-momenta
+        P4 z1, z2, zz;
+        z1.SetPtEtaPhiM(pts[z1_idx], etas[z1_idx],
+              phis[z1_idx], masses[z1_idx]);
+
+        z2.SetPtEtaPhiM(pts[z2_idx], etas[z2_idx],
+              phis[z2_idx], masses[z2_idx]);
+
+        // ZZ system
+        zz = z1 + z2;
+
+        return zz.M();
+    };
+
+    return df.Define(genZZMass, calculateCosThetaStar,
+                    {LHEPart_pdgId, LHEPart_pt, LHEPart_eta, LHEPart_phi, LHEPart_mass});
+}
+
+
 ROOT::RDF::RNode CalGenLepPDG_id (ROOT::RDF::RNode df, const std::string &HardProcessLep_pdgId,
                                const std::string &GenPart_pdgId, const std::string &GenPart_statusFlags) {
     auto return_genlep_pdgid = [] (const ROOT::RVec<Int_t> &pdgId_values, 

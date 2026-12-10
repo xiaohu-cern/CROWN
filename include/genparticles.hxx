@@ -11,6 +11,14 @@
 #include <cmath>
 
 namespace genmatching {
+ROOT::RDF::RNode Gen_cosThetaStar(ROOT::RDF::RNode df, const std::string &cosThetaStar,
+                            const std::string &LHEPart_pdgId,
+                            const std::string &LHEPart_pt, const std::string &LHEPart_eta,
+                            const std::string &LHEPart_phi, const std::string &LHEPart_mass);
+ROOT::RDF::RNode Gen_ZZMass(ROOT::RDF::RNode df, const std::string &genZZMass,
+                            const std::string &LHEPart_pdgId,
+                            const std::string &LHEPart_pt, const std::string &LHEPart_eta,
+                            const std::string &LHEPart_phi, const std::string &LHEPart_mass);
 ROOT::RDF::RNode CalGenLepPDG_id (ROOT::RDF::RNode df, const std::string &HardProcessLep_pdgId,
                                const std::string &GenPart_pdgId, const std::string &GenPart_statusFlags);
 namespace tau {

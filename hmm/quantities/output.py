@@ -6,6 +6,8 @@ prefireweight = Quantity("prefiring_wgt")
 genlep_pdgid = Quantity("genlep_pdgid")
 lhe_Vpt = Quantity("lhe_Vpt")
 lhe_NpNLO = Quantity("lhe_NpNLO")
+genCosTheta = Quantity("genCosTheta")
+genZZMass = Quantity("genZZMass")
 
 base_muons_veto_mask = Quantity("base_muons_veto_mask")
 base_taus_mask = Quantity("base_taus_mask")

@@ -4307,6 +4307,13 @@ def build_config(
             momentumscale.Fetch_phi_all,
         ]
     )
+    configuration.add_producers(
+        ["eemm", "mmmm", "m2m", "e2m"],
+        [
+            genparticles.Gen_cosThetaStar,
+            genparticles.Gen_ZZMass,
+        ]
+    )
     if sample == "dyjets":
         configuration.add_producers(
             ["global"],
@@ -5070,6 +5077,13 @@ def build_config(
         [
             q.mu2_fromH_pt_uncorrected,
             q.mu1_fromH_pt_uncorrected,
+        ]
+    )
+    configuration.add_outputs(
+        ["eemm", "mmmm", "m2m", "e2m"],
+        [
+            q.genCosTheta,
+            q.genZZMass,
         ]
     )
     # configuration.add_outputs(
