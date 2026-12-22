@@ -63,6 +63,7 @@ Muon_jetIdx = NanoAODQuantity("Muon_jetIdx")
 Jet_btagDeepFlavB = NanoAODQuantity("Jet_btagDeepFlavB")
 Muon_jetRelIso = NanoAODQuantity("Muon_jetRelIso")
 Muon_segmentComp = NanoAODQuantity("Muon_segmentComp")
+Muon_tkRelIso = NanoAODQuantity("Muon_tkRelIso")
 
 Electron_isEB = NanoAODQuantity("Electron_isEB")
 Electron_jetDF = NanoAODQuantity("Electron_jetDF")

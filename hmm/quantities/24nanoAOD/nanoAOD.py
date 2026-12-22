@@ -58,6 +58,7 @@ Muon_mvaTTH = NanoAODQuantity("Muon_promptMVA")
 ######
 Muon_nTrackerLayers = NanoAODQuantity("Muon_nTrackerLayers")
 Muon_highPtId = NanoAODQuantity("Muon_highPtId")
+Muon_tkRelIso = NanoAODQuantity("Muon_tkRelIso")
 
 ####### only in v15
 Electron_isEB = NanoAODQuantity("Electron_isEB")
