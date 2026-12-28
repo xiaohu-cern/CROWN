@@ -277,6 +277,10 @@ ROOT::RDF::RNode CutDz(ROOT::RDF::RNode df, const std::string &quantity,
                        const std::string &maskname, const float &Threshold);
 ROOT::RDF::RNode CutDxy(ROOT::RDF::RNode df, const std::string &quantity,
                         const std::string &maskname, const float &Threshold);
+ROOT::RDF::RNode CutBoolOr(ROOT::RDF::RNode df, 
+                           const std::string &quantity1, 
+                           const std::string &quantity2,
+                           const std::string &maskname);
 ROOT::RDF::RNode CutVariableBarrelEndcap(
     ROOT::RDF::RNode df, const std::string &maskname,
     const std::string &etaColumnName, const std::string &cutVarColumnName,

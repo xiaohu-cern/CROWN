@@ -2282,6 +2282,23 @@ ROOT::RDF::RNode CutDxy(ROOT::RDF::RNode df, const std::string &quantity,
         df.Define(maskname, basefunctions::FilterAbsMax(Threshold), {quantity});
     return df1;
 }
+
+ROOT::RDF::RNode CutBoolOr(ROOT::RDF::RNode df, 
+                           const std::string &quantity1, 
+                           const std::string &quantity2,
+                           const std::string &maskname) {
+    auto df1 =
+        df.Define(maskname, [](const ROOT::RVec<bool> &q1, 
+                               const ROOT::RVec<bool> &q2) {
+            ROOT::RVec<int> mask(q1.size(), 0);
+            for (size_t i = 0; i < q1.size(); ++i) {
+                mask[i] = (q1[i] || q2[i]) ? 1 : 0;
+            }
+            return mask;
+        }, {quantity1, quantity2});
+    return df1;
+}
+
 /// Function to select objects with eta dependent upper and lower thesholds
 /// for a given variable
 ///

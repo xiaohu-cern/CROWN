@@ -35,19 +35,31 @@ MuonEtaCut = Producer(
             "m2m_dyfakeingmu_regionb","m2m_dyfakeingmu_regionc","m2m_dyfakeingmu_regiond",
             "e2m_dyfakeinge_regionb","e2m_dyfakeinge_regionc","e2m_dyfakeinge_regiond"],
 )
-MuonGlobalCut = Producer(
-    name="MuonGlobalCut",
-    call="physicsobject::jet::CutBoolID({df}, {output}, {input})",
-    input=[nanoAOD.Muon_isGlobal],
-    output=[],
-    scopes=["e2m","m2m", "eemm","eemm_cr","mmmm","mmmm_cr", "fjmm_cr", "fjmm", "nnmm",
-            "m2m_dyfakeingmu_regionb","m2m_dyfakeingmu_regionc","m2m_dyfakeingmu_regiond",
-            "e2m_dyfakeinge_regionb","e2m_dyfakeinge_regionc","e2m_dyfakeinge_regiond"],
-)
-MuonTrackerCut = Producer(
-    name="MuonTrackerCut",
-    call="physicsobject::jet::CutBoolID({df}, {output}, {input})",
-    input=[nanoAOD.Muon_isTracker],
+# MuonGlobalCut = Producer(
+#     name="MuonGlobalCut",
+#     call="physicsobject::jet::CutBoolID({df}, {output}, {input})",
+#     input=[nanoAOD.Muon_isGlobal],
+#     output=[],
+#     scopes=["e2m","m2m", "eemm","eemm_cr","mmmm","mmmm_cr", "fjmm_cr", "fjmm", "nnmm",
+#             "m2m_dyfakeingmu_regionb","m2m_dyfakeingmu_regionc","m2m_dyfakeingmu_regiond",
+#             "e2m_dyfakeinge_regionb","e2m_dyfakeinge_regionc","e2m_dyfakeinge_regiond"],
+# )
+# MuonTrackerCut = Producer(
+#     name="MuonTrackerCut",
+#     call="physicsobject::jet::CutBoolID({df}, {output}, {input})",
+#     input=[nanoAOD.Muon_isTracker],
+#     output=[],
+#     scopes=["e2m","m2m", "eemm","eemm_cr","mmmm","mmmm_cr", "fjmm_cr", "fjmm", "nnmm",
+#             "m2m_dyfakeingmu_regionb","m2m_dyfakeingmu_regionc","m2m_dyfakeingmu_regiond",
+#             "e2m_dyfakeinge_regionb","e2m_dyfakeinge_regionc","e2m_dyfakeinge_regiond"],
+# )
+MuonTrackerOrGlobalCut = Producer(
+    name="MuonTrackerOrGlobalCut",
+    call="physicsobject::CutBoolOr({df}, {input}, {output})",
+    input=[
+        nanoAOD.Muon_isGlobal,
+        nanoAOD.Muon_isTracker
+    ],
     output=[],
     scopes=["e2m","m2m", "eemm","eemm_cr","mmmm","mmmm_cr", "fjmm_cr", "fjmm", "nnmm",
             "m2m_dyfakeingmu_regionb","m2m_dyfakeingmu_regionc","m2m_dyfakeingmu_regiond",
@@ -131,8 +143,9 @@ BaseMuons = ProducerGroup(
         MuonDxyCut,
         MuonDzCut,
         MuonSIP3DCut,
-        MuonGlobalCut,
-        MuonTrackerCut,
+        # MuonGlobalCut,
+        # MuonTrackerCut,
+        MuonTrackerOrGlobalCut,
         MuonIDCut,
         MuonIsoCut,
     ],
@@ -227,8 +240,9 @@ BaseMuons_HighPt = ProducerGroup(
     subproducers=[
         MuonPtCut,
         MuonEtaCut,
-        MuonGlobalCut,
-        MuonTrackerCut,
+        # MuonGlobalCut,
+        # MuonTrackerCut,
+        MuonTrackerOrGlobalCut,
         MuonDxyCut,
         MuonDzCut,
         MuonSIP3DCut,
