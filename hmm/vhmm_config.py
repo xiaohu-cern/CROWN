@@ -1838,93 +1838,15 @@ def build_config(
                     "2016postVFP": "data/jsonpog-integration/POG/BTV/2016postVFP_UL/btagging.json.gz",
                     "2017": "data/jsonpog-integration/POG/BTV/2017_UL/btagging.json.gz",
                     "2018": "data/jsonpog-integration/POG/BTV/2018_UL/btagging.json.gz",
-                    "2022preEE": "data/jsonpog-integration/POG/BTV/2022_Summer22/btagging.json.gz",
-                    "2022postEE": "data/jsonpog-integration/POG/BTV/2022_Summer22EE/btagging.json.gz",
+                    "2022preEE": "data/22-23_correction_new/BTV/2022preEE/btagging.json.gz",
+                    "2022postEE": "data/22-23_correction_new/BTV/2022postEE/btagging.json.gz",
                     # "2023preBPix": "data/jsonpog-integration/POG/BTV/2023_Summer23/btagging.json.gz",## Remember jsonpog will not update anymore, please find the correct json in wiki page !!!!!!!!!!
                     # "2023postBPix": "data/jsonpog-integration/POG/BTV/2023_Summer23BPix/btagging.json.gz",
-                    "2023preBPix": "data/btag_corrections/new_json_2023/2023_Summer23/btagging.json.gz",
-                    "2023postBPix": "data/btag_corrections/new_json_2023/2023_Summer23BPix/btagging.json.gz",
+                    "2023preBPix": "data/22-23_correction_new/BTV/2023preBPix/btagging.json.gz",
+                    "2023postBPix": "data/22-23_correction_new/BTV/2023postBPix/btagging.json.gz",
                     "2024": "data/2024_correction/BTV/btagging.json.gz",
                     "2025": "data/2025_correction/BTV/btagging.json.gz",
                     "2026": "data/2025_correction/BTV/btagging.json.gz",
-                }
-            ),
-            ######## TODO In general, the efficiency files should be re-calculated for RobustParticleTransformer/UParT !!!!!!!!!!!!!
-            "loose_btag_eff_file_ttbar": EraModifier(
-                {
-                    "2022preEE": "data/btag_corrections/loose_ttbar/2022preEE/btagging_efficiency.json",
-                    "2022postEE": "data/btag_corrections/loose_ttbar/2022postEE/btagging_efficiency.json",
-                    "2023preBPix": "data/btag_corrections/loose_ttbar/2023preBPix/btagging_efficiency.json",
-                    "2023postBPix": "data/btag_corrections/loose_ttbar/2023postBPix/btagging_efficiency.json", #### TODO waiting to be calulated for 2024 2025 2026
-                    "2024": "data/btag_corrections/loose_ttbar/2023postBPix/btagging_efficiency.json",
-                    "2025": "data/btag_corrections/loose_ttbar/2023postBPix/btagging_efficiency.json",
-                    "2026": "data/btag_corrections/loose_ttbar/2023postBPix/btagging_efficiency.json",
-                }
-            ),
-            "medium_btag_eff_file_ttbar": EraModifier(
-                {
-                    "2022preEE": "data/btag_corrections/medium_ttbar/2022preEE/btagging_efficiency.json",
-                    "2022postEE": "data/btag_corrections/medium_ttbar/2022postEE/btagging_efficiency.json",
-                    "2023preBPix": "data/btag_corrections/medium_ttbar/2023preBPix/btagging_efficiency.json",
-                    "2023postBPix": "data/btag_corrections/medium_ttbar/2023postBPix/btagging_efficiency.json", #### TODO waiting to be calculated for 2024 2025 2026
-                    "2024": "data/btag_corrections/medium_ttbar/2023postBPix/btagging_efficiency.json",
-                    "2025": "data/btag_corrections/medium_ttbar/2023postBPix/btagging_efficiency.json",
-                    "2026": "data/btag_corrections/medium_ttbar/2023postBPix/btagging_efficiency.json",
-                }
-            ),
-            "loose_btag_eff_file_dy": EraModifier(
-                {
-                    "2022preEE": "data/btag_corrections/loose_dy/2022preEE/btagging_efficiency.json",
-                    "2022postEE": "data/btag_corrections/loose_dy/2022postEE/btagging_efficiency.json",
-                    "2023preBPix": "data/btag_corrections/loose_dy/2023preBPix/btagging_efficiency.json",
-                    "2023postBPix": "data/btag_corrections/loose_dy/2023postBPix/btagging_efficiency.json", #### TODO waiting to be calculated for 2024
-                    "2024": "data/btag_corrections/loose_dy/2023postBPix/btagging_efficiency.json",
-                    "2025": "data/btag_corrections/loose_dy/2023postBPix/btagging_efficiency.json",
-                    "2026": "data/btag_corrections/loose_dy/2023postBPix/btagging_efficiency.json",
-                }
-            ),
-            "medium_btag_eff_file_dy": EraModifier(
-                {
-                    "2022preEE": "data/btag_corrections/medium_dy/2022preEE/btagging_efficiency.json",
-                    "2022postEE": "data/btag_corrections/medium_dy/2022postEE/btagging_efficiency.json",
-                    "2023preBPix": "data/btag_corrections/medium_dy/2023preBPix/btagging_efficiency.json",
-                    "2023postBPix": "data/btag_corrections/medium_dy/2023postBPix/btagging_efficiency.json", #### TODO waiting to be calculated for 2024
-                    "2024": "data/btag_corrections/medium_dy/2023postBPix/btagging_efficiency.json",
-                    "2025": "data/btag_corrections/medium_dy/2023postBPix/btagging_efficiency.json",
-                    "2026": "data/btag_corrections/medium_dy/2023postBPix/btagging_efficiency.json",
-                }
-            ),
-            "loose_btag_eff_file_vhmm": EraModifier(
-                {
-                    "2022preEE": "data/btag_corrections/loose_vhmm/2022preEE/btagging_efficiency.json",
-                    "2022postEE": "data/btag_corrections/loose_vhmm/2022postEE/btagging_efficiency.json",
-                    "2023preBPix": "data/btag_corrections/loose_vhmm/2023preBPix/btagging_efficiency.json",
-                    "2023postBPix": "data/btag_corrections/loose_vhmm/2023postBPix/btagging_efficiency.json", #### TODO waiting to be calculated for 2024
-                    "2024": "data/btag_corrections/loose_vhmm/2023postBPix/btagging_efficiency.json",
-                    "2025": "data/btag_corrections/loose_vhmm/2023postBPix/btagging_efficiency.json",
-                    "2026": "data/btag_corrections/loose_vhmm/2023postBPix/btagging_efficiency.json",
-                }
-            ),
-            "medium_btag_eff_file_vhmm": EraModifier(
-                {
-                    "2022preEE": "data/btag_corrections/medium_vhmm/2022preEE/btagging_efficiency.json",
-                    "2022postEE": "data/btag_corrections/medium_vhmm/2022postEE/btagging_efficiency.json",
-                    "2023preBPix": "data/btag_corrections/medium_vhmm/2023preBPix/btagging_efficiency.json",
-                    "2023postBPix": "data/btag_corrections/medium_vhmm/2023postBPix/btagging_efficiency.json", #### TODO waiting to be calculated for 2024
-                    "2024": "data/btag_corrections/medium_vhmm/2023postBPix/btagging_efficiency.json",
-                    "2025": "data/btag_corrections/medium_vhmm/2023postBPix/btagging_efficiency.json",
-                    "2026": "data/btag_corrections/medium_vhmm/2023postBPix/btagging_efficiency.json",
-                }
-            ),
-            "era_name": EraModifier(
-                {
-                    "2022preEE": "2022preEE",
-                    "2022postEE": "2022postEE",
-                    "2023preBPix": "2023preBPix",
-                    "2023postBPix": "2023postBPix",
-                    "2024": "2023postBPix", ######## when efficiency is ready, this should be changed to 2024!!!!!!!
-                    "2025": "2023postBPix", ######## when efficiency is ready, this should be changed to 2025!!!!!!!
-                    "2026": "2023postBPix", ######## when efficiency is ready, this should be changed to 2026!!!!!!!
                 }
             ),
             "btag_sf_label": EraModifier(
