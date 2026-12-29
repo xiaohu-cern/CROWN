@@ -60,10 +60,10 @@ def build_config(
                     "2016postVFP": "data/jsonpog-integration/POG/LUM/2016postVFP_UL/puWeights.json.gz",
                     "2017": "data/jsonpog-integration/POG/LUM/2017_UL/puWeights.json.gz",
                     "2018": "data/jsonpog-integration/POG/LUM/2018_UL/puWeights.json.gz",
-                    "2022preEE": "data/jsonpog-integration/POG/LUM/2022_Summer22/puWeights.json.gz",
-                    "2022postEE": "data/jsonpog-integration/POG/LUM/2022_Summer22EE/puWeights.json.gz",
-                    "2023preBPix": "data/jsonpog-integration/POG/LUM/2023_Summer23/puWeights.json.gz",
-                    "2023postBPix": "data/jsonpog-integration/POG/LUM/2023_Summer23BPix/puWeights.json.gz",
+                    "2022preEE": "data/22-23_correction_new/LUM/2022preEE/puWeights.json.gz",
+                    "2022postEE": "data/22-23_correction_new/LUM/2022postEE/puWeights.json.gz",
+                    "2023preBPix": "data/22-23_correction_new/LUM/2023preBPix/puWeights.json.gz",
+                    "2023postBPix": "data/22-23_correction_new/LUM/2023postBPix/puWeights.json.gz",
                     "2024": "data/2024_correction/puWeights_BCDEFGHI.json.gz",
                     "2025": "data/2025_correction/puWeights_2025pp_Golden_Summer24_25ns_69200ub.json.gz",
                     "2026": "data/2025_correction/puWeights_2025pp_Golden_Summer24_25ns_69200ub.json.gz",
@@ -1368,10 +1368,10 @@ def build_config(
                     "2016postVFP": "data/jsonpog-integration/POG/EGM/2016postVFP_UL/electron.json.gz",
                     "2017": "data/jsonpog-integration/POG/EGM/2017_UL/electron.json.gz",
                     "2018": "data/jsonpog-integration/POG/EGM/2018_UL/electron.json.gz",
-                    "2022preEE": "data/jsonpog-integration/POG/EGM/2022_Summer22/electron.json.gz", # correction for pt >= 10
-                    "2022postEE": "data/jsonpog-integration/POG/EGM/2022_Summer22EE/electron.json.gz",
-                    "2023preBPix": "data/jsonpog-integration/POG/EGM/2023_Summer23/electron.json.gz", # correction for pt >= 10
-                    "2023postBPix": "data/jsonpog-integration/POG/EGM/2023_Summer23BPix/electron.json.gz",
+                    "2022preEE": "data/22-23_correction_new/EGM/2022preEE/electron.json.gz", # correction for pt >= 10
+                    "2022postEE": "data/22-23_correction_new/EGM/2022postEE/electron.json.gz",
+                    "2023preBPix": "data/22-23_correction_new/EGM/2023preBPix/electron.json.gz", # correction for pt >= 10
+                    "2023postBPix": "data/22-23_correction_new/EGM/2023postBPix/electron.json.gz",
                     "2024": "data/2024_correction/EGM/electron.json.gz",
                     "2025": "data/2025_correction/EGM/electron.json.gz",
                     "2026": "data/2025_correction/EGM/electron.json.gz",
