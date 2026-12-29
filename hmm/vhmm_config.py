@@ -1019,10 +1019,10 @@ def build_config(
                     "2018": "data/jsonpog-integration/POG/MUO/2018_UL/muon_Z.json.gz",
                     # "2022preEE": "data/jsonpog-integration/POG/MUO/2022_27Jun2023/muon_Z.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
                     # "2022postEE": "data/jsonpog-integration/POG/MUO/2022EE_27Jun2023/muon_Z.json.gz",
-                    "2022preEE": "data/jsonpog-integration/POG/MUO/2022_Summer22/muon_Z.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
-                    "2022postEE": "data/jsonpog-integration/POG/MUO/2022_Summer22EE/muon_Z.json.gz",
-                    "2023preBPix": "data/jsonpog-integration/POG/MUO/2023_Summer23/muon_Z.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
-                    "2023postBPix": "data/jsonpog-integration/POG/MUO/2023_Summer23BPix/muon_Z.json.gz",
+                    "2022preEE": "data/22-23_correction_new/MUO/2022preEE/muon_Z.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
+                    "2022postEE": "data/22-23_correction_new/MUO/2022postEE/muon_Z.json.gz",
+                    "2023preBPix": "data/22-23_correction_new/MUO/2023preBPix/muon_Z.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
+                    "2023postBPix": "data/22-23_correction_new/MUO/2023postBPix/muon_Z.json.gz",
                     "2024": "data/2024_correction/MUO/muon_Z.json.gz",
                     "2025": "data/2025_correction/MUO/muon_Z.json.gz",
                     "2026": "data/2025_correction/MUO/muon_Z.json.gz",
@@ -1036,10 +1036,10 @@ def build_config(
                     "2018": "data/jsonpog-integration/POG/MUO/2018_UL/muon_JPsi.json.gz",
                     # "2022preEE": "data/jsonpog-integration/POG/MUO/2022_27Jun2023/muon_JPsi.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
                     # "2022postEE": "data/jsonpog-integration/POG/MUO/2022EE_27Jun2023/muon_JPsi.json.gz",
-                    "2022preEE": "data/jsonpog-integration/POG/MUO/2022_Summer22/muon_JPsi.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
-                    "2022postEE": "data/jsonpog-integration/POG/MUO/2022_Summer22EE/muon_JPsi.json.gz",
-                    "2023preBPix": "data/jsonpog-integration/POG/MUO/2023_Summer23/muon_JPsi.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
-                    "2023postBPix": "data/jsonpog-integration/POG/MUO/2023_Summer23BPix/muon_JPsi.json.gz",
+                    "2022preEE": "data/22-23_correction_new/MUO/2022preEE/muon_JPsi.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
+                    "2022postEE": "data/22-23_correction_new/MUO/2022postEE/muon_JPsi.json.gz",
+                    "2023preBPix": "data/22-23_correction_new/MUO/2023preBPix/muon_JPsi.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
+                    "2023postBPix": "data/22-23_correction_new/MUO/2023postBPix/muon_JPsi.json.gz",
                     "2024": "data/2024_correction/MUO/muon_JPsi.json.gz",
                     "2025": "data/2024_correction/MUO/muon_JPsi.json.gz", ### no such file for 2025, using 2024 version first
                     "2026": "data/2024_correction/MUO/muon_JPsi.json.gz",
@@ -1047,10 +1047,10 @@ def build_config(
             ),
             "muon_sf_file_HighPt": EraModifier(
                 {
-                    "2022preEE": "data/jsonpog-integration/POG/MUO/2022_Summer22/muon_HighPt.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
-                    "2022postEE": "data/jsonpog-integration/POG/MUO/2022_Summer22EE/muon_HighPt.json.gz", # HighPt for 200+
-                    "2023preBPix": "data/jsonpog-integration/POG/MUO/2023_Summer23/muon_HighPt.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
-                    "2023postBPix": "data/jsonpog-integration/POG/MUO/2023_Summer23BPix/muon_HighPt.json.gz", # HighPt for 200+
+                    "2022preEE": "data/22-23_correction_new/MUO/2022preEE/muon_HighPt.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
+                    "2022postEE": "data/22-23_correction_new/MUO/2022postEE/muon_HighPt.json.gz", # HighPt for 200+
+                    "2023preBPix": "data/22-23_correction_new/MUO/2023preBPix/muon_HighPt.json.gz", # muon_JPsi for pt < 30, muon_Z.json.gz for 15-200, both needed
+                    "2023postBPix": "data/22-23_correction_new/MUO/2023postBPix/muon_HighPt.json.gz", # HighPt for 200+
                     "2024": "data/2024_correction/MUO/muon_HighPt.json.gz",
                     "2025": "data/2025_correction/MUO/muon_HighPt.json.gz",
                     "2026": "data/2025_correction/MUO/muon_HighPt.json.gz",
@@ -1334,10 +1334,10 @@ def build_config(
             "RandomSeed_file": "data/muon_corrections/KIT_Corr/RandomSeed.json",
             "muon_momentum_scale_corr_file": EraModifier(
                 {
-                    "2022preEE": "data/muon_corrections/HighPtMuonMomentumScale/HighPt_2022preEE.json.gz",
-                    "2022postEE": "data/muon_corrections/HighPtMuonMomentumScale/HighPt_2022postEE.json.gz",
-                    "2023preBPix": "data/muon_corrections/HighPtMuonMomentumScale/HighPt_2023preBPix.json.gz",
-                    "2023postBPix": "data/muon_corrections/HighPtMuonMomentumScale/HighPt_2023postBPix.json.gz", 
+                    "2022preEE": "data/22-23_correction_new/MUO/2022preEE/HighPt_2022preEE.json.gz",
+                    "2022postEE": "data/22-23_correction_new/MUO/2022postEE/HighPt_2022postEE.json.gz",
+                    "2023preBPix": "data/22-23_correction_new/MUO/2023preBPix/HighPt_2023preBPix.json.gz",
+                    "2023postBPix": "data/22-23_correction_new/MUO/2023postBPix/HighPt_2023postBPix.json.gz", 
                     "2024": "data/2024_correction/MUO/HighPt_2024.json.gz", ########### no such file for 2026, maybe use 2025 first?
                     "2025": "data/2025_correction/MUO/HighPt_2025.json.gz",
                     "2026": "data/2025_correction/MUO/HighPt_2025.json.gz",
