@@ -240,6 +240,7 @@ btagSF_run2(ROOT::RDF::RNode df, const std::string &pt, const std::string &eta,
 ROOT::RDF::RNode pnet_wqcd_sf(ROOT::RDF::RNode df, const std::string &p4, 
                     const std::string &variation, const std::string &id_output,
                     const std::string &sf_file,
+                    const std::string &wp,
                     const std::string &idAlgorithm);
 } // namespace jet
 namespace embedding {

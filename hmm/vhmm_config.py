@@ -1813,19 +1813,30 @@ def build_config(
     configuration.add_config_parameters(
         ["fjmm","fjmm_cr"],
         {
-            "fjmm_WvsQCD_sf_file": EraModifier(
+            "fatjet_WvsQCD_sf_file": EraModifier(
                 {
-                    "2022preEE": "data/muon_corrections/WvsQCD/PNet_LooseWP_2022preEE.json.gz",
-                    "2022postEE": "data/muon_corrections/WvsQCD/PNet_LooseWP_2022postEE.json.gz",
-                    "2023preBPix": "data/muon_corrections/WvsQCD/PNet_LooseWP_2023preBPix.json.gz",
-                    "2023postBPix": "data/muon_corrections/WvsQCD/PNet_LooseWP_2023postBPix.json.gz",
-                    "2024": "data/muon_corrections/WvsQCD/PNet_LooseWP_2023postBPix.json.gz", ######## TODO For 2024, GloParT calibration files are needed. Using 2023postBPix first!!!!!!!
-                    "2025": "data/muon_corrections/WvsQCD/PNet_LooseWP_2023postBPix.json.gz", ######## TODO For 2025, GloParT calibration files are needed. Using 2023postBPix first!!!!!!!
-                    "2026": "data/muon_corrections/WvsQCD/PNet_LooseWP_2023postBPix.json.gz", ######## TODO For 2026, GloParT calibration files are needed. Using 2023postBPix first!!!!!!!
+                    "2022preEE": "data/22-23_correction_new/JME/2022preEE/wtagging.json.gz",
+                    "2022postEE": "data/22-23_correction_new/JME/2022postEE/wtagging.json.gz",
+                    "2023preBPix": "data/22-23_correction_new/JME/2023preBPix/wtagging.json.gz",
+                    "2023postBPix": "data/22-23_correction_new/JME/2023postBPix/wtagging.json.gz",
+                    "2024": "data/2024_correction/JME/wtagging.json.gz", 
+                    "2025": "data/2024_correction/JME/wtagging.json.gz", ######## For 2025 and 2026, GloParT calibration files are needed. Using 2024 first!!!!!!!
+                    "2026": "data/2024_correction/JME/wtagging.json.gz",
                 }
             ),
-            "fatjet_sf_varation" : "nominal",
-            "fjmm_WvsQCD_sf_name": "PNet_LooseWP",
+            "fatjet_sf_varation" : "central",
+            "fatjet_WvsQCD_WP": "L", ## loose "L", medium "M", tight "T"
+            "fatjet_sf_algo": EraModifier(
+                {
+                    "2022preEE": "particleNetWithMass_WvsQCD_sf",
+                    "2022postEE": "particleNetWithMass_WvsQCD_sf",
+                    "2023preBPix": "particleNetWithMass_WvsQCD_sf",
+                    "2023postBPix": "particleNetWithMass_WvsQCD_sf",
+                    "2024": "globalParT3_withMassWvsQCD_sf",
+                    "2025": "globalParT3_withMassWvsQCD_sf",
+                    "2026": "globalParT3_withMassWvsQCD_sf",
+                }
+            )
         },
     )    
     # bjet scale factors
@@ -6407,7 +6418,7 @@ def build_config(
             name="fatjet_PNetSFUp",
             shift_config={
                 ("fjmm","fjmm_cr"): {
-                    "fatjet_sf_varation": "systup",
+                    "fatjet_sf_varation": "up",
                 }
             },
             producers={("fjmm","fjmm_cr"): [
@@ -6420,7 +6431,7 @@ def build_config(
             name="fatjet_PNetSFDown",
             shift_config={
                 ("fjmm","fjmm_cr"): {
-                    "fatjet_sf_varation": "systdown",
+                    "fatjet_sf_varation": "down",
                 }
             },
             producers={("fjmm","fjmm_cr"): [

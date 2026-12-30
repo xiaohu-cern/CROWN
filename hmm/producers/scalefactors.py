@@ -1299,7 +1299,7 @@ MuonRECO_SF = ProducerGroup(
 #########################
 PNetWvsQCD_SF = Producer(
     name="PNetWvsQCD_SF",
-    call='scalefactor::jet::pnet_wqcd_sf({df}, {input}, "{fatjet_sf_varation}", {output}, "{fjmm_WvsQCD_sf_file}", "{fjmm_WvsQCD_sf_name}")',
+    call='scalefactor::jet::pnet_wqcd_sf({df}, {input}, "{fatjet_sf_varation}", {output}, "{fatjet_WvsQCD_sf_file}", "{fatjet_WvsQCD_WP}", "{fatjet_sf_algo}")',
     input=[q.fatjet_p4_1],
     output=[q.pnet_wqcd_wgt],
     scopes=["fjmm","fjmm_cr"],

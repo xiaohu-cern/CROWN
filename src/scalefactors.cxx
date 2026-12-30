@@ -2263,6 +2263,7 @@ btagSF_run2(ROOT::RDF::RNode df, const std::string &pt, const std::string &eta,
 ROOT::RDF::RNode pnet_wqcd_sf(ROOT::RDF::RNode df, const std::string &p4, 
                     const std::string &variation, const std::string &id_output,
                     const std::string &sf_file,
+                    const std::string &wp,
                     const std::string &idAlgorithm) {
 
     Logger::get("PNet WQCD SF")->debug("Setting up functions for pnet sf");
@@ -2271,7 +2272,7 @@ ROOT::RDF::RNode pnet_wqcd_sf(ROOT::RDF::RNode df, const std::string &p4,
         correction::CorrectionSet::from_file(sf_file)->at(idAlgorithm);
     auto df1 = df.Define(
         id_output,
-        [evaluator, variation, sf_file](ROOT::Math::PtEtaPhiMVector &p4) {
+        [evaluator, variation, sf_file, wp](ROOT::Math::PtEtaPhiMVector &p4) {
             double sf = 1.;
             Logger::get("PNet SF file:")->debug("{}", sf_file);
             // apply sf for fatjet channel    
@@ -2284,7 +2285,7 @@ ROOT::RDF::RNode pnet_wqcd_sf(ROOT::RDF::RNode df, const std::string &p4,
             } else {
                 // for fatjet_pt from 200 to 800
                 sf = evaluator->evaluate(
-                    {fatjet_pt, variation});
+                    {variation, wp, fatjet_pt});
             }
             return sf;
         },
