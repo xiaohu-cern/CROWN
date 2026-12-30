@@ -1058,13 +1058,13 @@ def build_config(
             ),
             "muon_sf_file_mvaTTH": EraModifier(
                 {
-                    "2022preEE": "data/muon_corrections/mvaTTH/Run2022_mvaTTH_SF.json.gz",
-                    "2022postEE": "data/muon_corrections/mvaTTH/Run2022_EE_mvaTTH_SF.json.gz",
-                    "2023preBPix": "data/muon_corrections/mvaTTH/Run2023_mvaTTH_SF.json.gz",
-                    "2023postBPix": "data/muon_corrections/mvaTTH/Run2023_BPix_mvaTTH_SF.json.gz", ### TODO waiting to be calculated for 2024
-                    "2024": "data/muon_corrections/mvaTTH/Run2023_BPix_mvaTTH_SF.json.gz", #### !!!!effect is small, using 2023 version first!!!
-                    "2025": "data/muon_corrections/mvaTTH/Run2023_BPix_mvaTTH_SF.json.gz", #### !!!!effect is small, using 2023 version first!!!
-                    "2026": "data/muon_corrections/mvaTTH/Run2023_BPix_mvaTTH_SF.json.gz", #### !!!!effect is small, using 2023 version first!!!
+                    "2022preEE": "data/22-23_correction_new/MUO/CustomPromptMVASFs/2022/leptonSF_2022.json.gz",
+                    "2022postEE": "data/22-23_correction_new/MUO/CustomPromptMVASFs/2022EE/leptonSF_2022EE.json.gz",
+                    "2023preBPix": "data/22-23_correction_new/MUO/CustomPromptMVASFs/2023/leptonSF_2023.json.gz",
+                    "2023postBPix": "data/22-23_correction_new/MUO/CustomPromptMVASFs/2023BPix/leptonSF_2023BPix.json.gz",
+                    "2024": "data/2024_correction/MUO/muon_Z.json.gz",
+                    "2025": "data/2025_correction/MUO/muon_Z.json.gz",
+                    "2026": "data/2025_correction/MUO/muon_Z.json.gz",
                 }
             ),
             "muon_sf_file_dxydz3dsip": EraModifier(
@@ -1080,7 +1080,18 @@ def build_config(
             ),
             "muon_id_sf_name": "NUM_MediumID_DEN_TrackerMuons",
             "muon_highptid_sf_name": "NUM_HighPtID_DEN_TrackerMuons",
-            "muon_id_sf_name_mvaTTH": "NUM_goodMuon_DEN_goodMuon_others",
+            "muon_id_sf_name_mvaTTH": EraModifier(
+                {
+                    "2022preEE": "mu_allflavor",
+                    "2022postEE": "mu_allflavor",
+                    "2023preBPix": "mu_allflavor",
+                    "2023postBPix": "mu_allflavor",
+                    "2024": "NUM_promptMVA_WP64ID_DEN_MediumID",
+                    "2025": "NUM_promptMVA_WP64ID_DEN_MediumID",
+                    "2026": "NUM_promptMVA_WP64ID_DEN_MediumID",
+                }
+            ),
+            
             "muon_id_sf_name_dxydz3dsip": "NUM_baseMuon_3Dcut_DEN_baseMuon",
             # "muon_iso_sf_name": "NUM_TightRelIso_DEN_MediumID", # for run2?
             # "muon_iso_sf_name": EraModifier(

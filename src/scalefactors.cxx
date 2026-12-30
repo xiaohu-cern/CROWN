@@ -923,7 +923,8 @@ ROOT::RDF::RNode mvatth_vhmm(ROOT::RDF::RNode df, const std::string &p4,
                     const std::string &year_id,
                     const std::string &variation, const std::string &id_output,
                     const std::string &sf_file,
-                    const std::string &idAlgorithm) {
+                    const std::string &idAlgorithm,
+                    const int &pdgid) {
 
     // Logger::get("muonIdSF")->debug("Setting up functions for muon id sf");
     // Logger::get("muonIdSF")->debug("ID - Name {}", idAlgorithm);
@@ -931,17 +932,38 @@ ROOT::RDF::RNode mvatth_vhmm(ROOT::RDF::RNode df, const std::string &p4,
         correction::CorrectionSet::from_file(sf_file)->at(idAlgorithm);
     auto df1 = df.Define(
         id_output,
-        [evaluator, year_id, variation, sf_file](ROOT::Math::PtEtaPhiMVector &p4) {
+        [evaluator, year_id, variation, sf_file, pdgid](ROOT::Math::PtEtaPhiMVector &p4) {
             const float &pt = p4.Pt();
             const float &eta = p4.Eta();
             double sf = 1.;
             
             Logger::get("muon SF file:")->debug("{}", sf_file);
-            // apply sf for muon pt > 5 using mvaTTH
-            if (pt >= 5 && std::abs(eta) <= 2.4) {
-                sf = evaluator->evaluate(
-                    {eta, pt, variation});
-            } else {
+            // apply sf for muon pt > 10 using mvaTTH
+            if (pt >= 10.0 && std::abs(eta) <= 2.4) {
+                if (sf_file.find("dxydz3dsip") < sf_file.length()) {sf = evaluator->evaluate({eta, pt, variation});}
+                else{
+                    if (year_id.find("2022") < year_id.length() || year_id.find("2023") < year_id.length()) {
+                        if (pt >= 15 && pt <= 500) {
+                            if (variation == "nominal") {
+                                sf = evaluator->evaluate({std::abs(eta), pt, "", pdgid});
+                            }
+                            if (variation == "systup") {
+                                sf = evaluator->evaluate({std::abs(eta), pt, "_muup", pdgid});
+                            }
+                            if (variation == "systdown") {
+                                sf = evaluator->evaluate({std::abs(eta), pt, "_mudn", pdgid});
+                            }
+                        }
+                        else {
+                            sf = 1.;
+                        }
+                    }
+                    else {
+                        sf = evaluator->evaluate({eta, pt, variation});
+                    }
+                }
+            } 
+            else {
                 sf = 1.;
             }
             return sf;

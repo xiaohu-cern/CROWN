@@ -96,21 +96,21 @@ Muon_1_ID_SF_vhmm_above200 = Producer(
 #############################
 Muon_1_mvaTTH_SF_vhmm = Producer(
     name="Muon_1_mvaTTH_SF_vhmm",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}", 13)',
     input=[q.muon_leadingp4_H_uncorrected],
     output=[q.id_wgt_mu_mvatth_1],
     scopes=["e2m","e2m_dyfakeinge_regionc","m2m","m2m_dyfakeingmu_regionc","eemm","eemm_cr","mmmm","mmmm_cr"],
 )
 Muon_1_mvaTTH_SF_vhmm_corrected = Producer(
     name="Muon_1_mvaTTH_SF_vhmm_corrected",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}", 13)',
     input=[q.muon_leadingp4_H_uncorrected],
     output=[q.id_wgt_mu_mvatth_1],
     scopes=["nnmm","fjmm"],
 )
 Muon_1_mvaTTH_SF_vhmm_TopCR_corrected = Producer(
     name="Muon_1_mvaTTH_SF_vhmm_TopCR_corrected",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}", 13)',
     input=[q.muon_Top_CR_uncorrected],
     output=[q.id_wgt_mu_mvatth_1],
     scopes=["nnmm_topcontrol"],
@@ -118,21 +118,21 @@ Muon_1_mvaTTH_SF_vhmm_TopCR_corrected = Producer(
 
 Muon_1_dxydz3dsip_SF_vhmm = Producer(
     name="Muon_1_dxydz3dsip_SF_vhmm",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}", 13)',
     input=[q.muon_leadingp4_H_uncorrected],
     output=[q.id_wgt_mu_dxydz3dsip_1],
     scopes=["e2m","e2m_dyfakeinge_regionc","m2m","m2m_dyfakeingmu_regionc","eemm","eemm_cr","mmmm","mmmm_cr"],
 )
 Muon_1_dxydz3dsip_SF_vhmm_corrected = Producer(
     name="Muon_1_dxydz3dsip_SF_vhmm_corrected",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}", 13)',
     input=[q.muon_leadingp4_H_uncorrected],
     output=[q.id_wgt_mu_dxydz3dsip_1],
     scopes=["nnmm","fjmm"],
 )
 Muon_1_dxydz3dsip_SF_vhmm_TopCR_corrected = Producer(
     name="Muon_1_dxydz3dsip_SF_vhmm_TopCR_corrected",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}", 13)',
     input=[q.muon_Top_CR_uncorrected],
     output=[q.id_wgt_mu_dxydz3dsip_1],
     scopes=["nnmm_topcontrol"],
@@ -213,14 +213,14 @@ Muon_2_ID_SF_vhmm_above200 = Producer(
 #############################
 Muon_2_mvaTTH_SF_vhmm = Producer(
     name="Muon_2_mvaTTH_SF_vhmm",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}", 13)',
     input=[q.muon_subleadingp4_H_uncorrected],
     output=[q.id_wgt_mu_mvatth_2],
     scopes=["e2m","e2m_dyfakeinge_regionc","m2m","m2m_dyfakeingmu_regionc","eemm","eemm_cr","mmmm","mmmm_cr"],
 )
 Muon_2_mvaTTH_SF_vhmm_corrected = Producer(
     name="Muon_2_mvaTTH_SF_vhmm_corrected",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}", 13)',
     input=[q.muon_subleadingp4_H_uncorrected],
     output=[q.id_wgt_mu_mvatth_2],
     scopes=["nnmm","fjmm"],
@@ -228,14 +228,14 @@ Muon_2_mvaTTH_SF_vhmm_corrected = Producer(
 
 Muon_2_dxydz3dsip_SF_vhmm = Producer(
     name="Muon_2_dxydz3dsip_SF_vhmm",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}", 13)',
     input=[q.muon_subleadingp4_H_uncorrected],
     output=[q.id_wgt_mu_dxydz3dsip_2],
     scopes=["e2m","e2m_dyfakeinge_regionc","m2m","m2m_dyfakeingmu_regionc","eemm","eemm_cr","mmmm","mmmm_cr"],
 )
 Muon_2_dxydz3dsip_SF_vhmm_corrected = Producer(
     name="Muon_2_dxydz3dsip_SF_vhmm_corrected",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}", 13)',
     input=[q.muon_subleadingp4_H_uncorrected],
     output=[q.id_wgt_mu_dxydz3dsip_2],
     scopes=["nnmm","fjmm"],
@@ -294,14 +294,14 @@ Muon_3_ID_SF_vhmm_m2m_above200 = Producer(
 #############################
 Muon_3_mvaTTH_SF_vhmm_m2m = Producer(
     name="Muon_3_mvaTTH_SF_vhmm_m2m",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}", 13)',
     input=[q.extra_lep_p4_noCorr],
     output=[q.id_wgt_mu_mvatth_3],
     scopes=["m2m","m2m_dyfakeingmu_regionb","m2m_dyfakeingmu_regionc","m2m_dyfakeingmu_regiond"],
 )
 Muon_3_mvaTTH_SF_vhmm_mmmm = Producer(
     name="Muon_3_mvaTTH_SF_vhmm_mmmm",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}", 13)',
     input=[q.lepton_leadingp4_Z_uncorrected],
     output=[q.id_wgt_mu_mvatth_3],
     scopes=["mmmm","mmmm_cr"],
@@ -309,14 +309,14 @@ Muon_3_mvaTTH_SF_vhmm_mmmm = Producer(
 
 Muon_3_dxydz3dsip_SF_vhmm_m2m = Producer(
     name="Muon_3_dxydz3dsip_SF_vhmm_m2m",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}", 13)',
     input=[q.extra_lep_p4_noCorr],
     output=[q.id_wgt_mu_dxydz3dsip_3],
     scopes=["m2m","m2m_dyfakeingmu_regionb","m2m_dyfakeingmu_regionc","m2m_dyfakeingmu_regiond"],
 )
 Muon_3_dxydz3dsip_SF_vhmm_mmmm = Producer(
     name="Muon_3_dxydz3dsip_SF_vhmm_mmmm",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}", 13)',
     input=[q.lepton_leadingp4_Z_uncorrected],
     output=[q.id_wgt_mu_dxydz3dsip_3],
     scopes=["mmmm","mmmm_cr"],
@@ -375,7 +375,7 @@ Muon_4_ID_SF_vhmm_mmmm_above200 = Producer(
 #############################
 Muon_4_mvaTTH_SF_vhmm_mmmm = Producer(
     name="Muon_4_mvaTTH_SF_vhmm_mmmm",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}", 13)',
     input=[q.lepton_subleadingp4_Z_uncorrected],
     output=[q.id_wgt_mu_mvatth_4],
     scopes=["mmmm","mmmm_cr"],
@@ -383,7 +383,7 @@ Muon_4_mvaTTH_SF_vhmm_mmmm = Producer(
 
 Muon_4_dxydz3dsip_SF_vhmm_mmmm = Producer(
     name="Muon_4_dxydz3dsip_SF_vhmm_mmmm",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}", 13)',
     input=[q.lepton_subleadingp4_Z_uncorrected],
     output=[q.id_wgt_mu_dxydz3dsip_4],
     scopes=["mmmm","mmmm_cr"],
@@ -421,14 +421,14 @@ Muon_1_ID_SF_vhmm_regionbd_above200 = Producer(
 #############################
 Muon_1_mvaTTH_SF_vhmm_regionbd = Producer(
     name="Muon_1_mvaTTH_SF_vhmm_regionbd",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}", 13)',
     input=[q.muon_leadingp4_Z_CR],
     output=[q.id_wgt_mu_mvatth_1],
     scopes=["e2m_dyfakeinge_regionb","e2m_dyfakeinge_regiond","m2m_dyfakeingmu_regionb","m2m_dyfakeingmu_regiond"],
 )
 Muon_1_mvaTTH_SF_vhmm_regionbd_corrected = Producer(
     name="Muon_1_mvaTTH_SF_vhmm_regionbd_corrected",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}", 13)',
     input=[q.muon_leadingp4_Z_CR_uncorrected],
     output=[q.id_wgt_mu_mvatth_1],
     scopes=["fjmm_cr"],
@@ -436,14 +436,14 @@ Muon_1_mvaTTH_SF_vhmm_regionbd_corrected = Producer(
 
 Muon_1_dxydz3dsip_SF_vhmm_regionbd = Producer(
     name="Muon_1_dxydz3dsip_SF_vhmm_regionbd",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}", 13)',
     input=[q.muon_leadingp4_Z_CR],
     output=[q.id_wgt_mu_dxydz3dsip_1],
     scopes=["e2m_dyfakeinge_regionb","e2m_dyfakeinge_regiond","m2m_dyfakeingmu_regionb","m2m_dyfakeingmu_regiond"],
 )
 Muon_1_dxydz3dsip_SF_vhmm_regionbd_corrected = Producer(
     name="Muon_1_dxydz3dsip_SF_vhmm_regionbd_corrected",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}", 13)',
     input=[q.muon_leadingp4_Z_CR_uncorrected],
     output=[q.id_wgt_mu_dxydz3dsip_1],
     scopes=["fjmm_cr"],
@@ -502,14 +502,14 @@ Muon_2_ID_SF_vhmm_regionbd_above200 = Producer(
 #############################
 Muon_2_mvaTTH_SF_vhmm_regionbd = Producer(
     name="Muon_2_mvaTTH_SF_vhmm_regionbd",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}", 13)',
     input=[q.muon_subleadingp4_Z_CR],
     output=[q.id_wgt_mu_mvatth_2],
     scopes=["e2m_dyfakeinge_regionb","e2m_dyfakeinge_regiond","m2m_dyfakeingmu_regionb","m2m_dyfakeingmu_regiond"],
 )
 Muon_2_mvaTTH_SF_vhmm_regionbd_corrected = Producer(
     name="Muon_2_mvaTTH_SF_vhmm_regionbd_corrected",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_mvaTTH}", "{muon_id_sf_name_mvaTTH}", 13)',
     input=[q.muon_subleadingp4_Z_CR_uncorrected],
     output=[q.id_wgt_mu_mvatth_2],
     scopes=["fjmm_cr"],
@@ -517,14 +517,14 @@ Muon_2_mvaTTH_SF_vhmm_regionbd_corrected = Producer(
 
 Muon_2_dxydz3dsip_SF_vhmm_regionbd = Producer(
     name="Muon_2_dxydz3dsip_SF_vhmm_regionbd",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}", 13)',
     input=[q.muon_subleadingp4_Z_CR],
     output=[q.id_wgt_mu_dxydz3dsip_2],
     scopes=["e2m_dyfakeinge_regionb","e2m_dyfakeinge_regiond","m2m_dyfakeingmu_regionb","m2m_dyfakeingmu_regiond"],
 )
 Muon_2_dxydz3dsip_SF_vhmm_regionbd_corrected = Producer(
     name="Muon_2_dxydz3dsip_SF_vhmm_regionbd_corrected",
-    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}")',
+    call='scalefactor::muon::mvatth_vhmm({df}, {input}, "{muon_sf_year_id}", "{muon_sf_varation}", {output}, "{muon_sf_file_dxydz3dsip}", "{muon_id_sf_name_dxydz3dsip}", 13)',
     input=[q.muon_subleadingp4_Z_CR_uncorrected],
     output=[q.id_wgt_mu_dxydz3dsip_2],
     scopes=["fjmm_cr"],
@@ -1043,8 +1043,8 @@ MuonID_SF = ProducerGroup(
             Muon_1_ID_SF_vhmm_above200_corrected,
             Muon_2_ID_SF_vhmm_above200_corrected,
             # mvatth
-            Muon_1_mvaTTH_SF_vhmm_corrected,
-            Muon_2_mvaTTH_SF_vhmm_corrected,
+            # Muon_1_mvaTTH_SF_vhmm_corrected,
+            # Muon_2_mvaTTH_SF_vhmm_corrected,
             Muon_1_dxydz3dsip_SF_vhmm_corrected,
             Muon_2_dxydz3dsip_SF_vhmm_corrected,
         ],
@@ -1058,8 +1058,8 @@ MuonID_SF = ProducerGroup(
             Muon_1_ID_SF_vhmm_above200_corrected,
             Muon_2_ID_SF_vhmm_above200_corrected,
             # mvatth
-            Muon_1_mvaTTH_SF_vhmm_corrected,
-            Muon_2_mvaTTH_SF_vhmm_corrected,
+            # Muon_1_mvaTTH_SF_vhmm_corrected,
+            # Muon_2_mvaTTH_SF_vhmm_corrected,
             Muon_1_dxydz3dsip_SF_vhmm_corrected,
             Muon_2_dxydz3dsip_SF_vhmm_corrected,
         ],
@@ -1073,8 +1073,8 @@ MuonID_SF = ProducerGroup(
             Muon_1_ID_SF_vhmm_regionbd_above200_corrected,
             Muon_2_ID_SF_vhmm_regionbd_above200_corrected,
             # mvatth
-            Muon_1_mvaTTH_SF_vhmm_regionbd_corrected,
-            Muon_2_mvaTTH_SF_vhmm_regionbd_corrected,
+            # Muon_1_mvaTTH_SF_vhmm_regionbd_corrected,
+            # Muon_2_mvaTTH_SF_vhmm_regionbd_corrected,
             Muon_1_dxydz3dsip_SF_vhmm_regionbd_corrected,
             Muon_2_dxydz3dsip_SF_vhmm_regionbd_corrected,
         ],
