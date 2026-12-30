@@ -1374,7 +1374,7 @@ Ele_1_IDWP90_SF_e2m_below10 = Producer(
 )
 Ele_1_mvaTTH_SF_e2m = Producer(
     name="Ele_1_mvaTTH_SF_e2m",
-    call='scalefactor::electron::custom_e_vhmm({df}, {input}, "{custom_ele_sf_year_id}", "mvaTTH", "{ele_sf_varation}", {output}, "{custom_ele_sf_file}", "{ele_id_sf_name}")',
+    call='scalefactor::electron::promptMVA_e_vhmm({df}, {input}, "{ele_sf_year_id}", "{ele_sf_varation}", {output}, "{ele_sf_file}", "{ele_id_sf_name}")',
     input=[q.extra_lep_p4_noCorr],
     output=[q.id_wgt_ele_mvatth_1],
     scopes=["e2m","e2m_dyfakeinge_regionb","e2m_dyfakeinge_regionc","e2m_dyfakeinge_regiond"],
@@ -1411,7 +1411,7 @@ Ele_1_IDWP90_SF_TopCR_below10 = Producer(
 )
 Ele_1_mvaTTH_SF_TopCR = Producer(
     name="Ele_1_mvaTTH_SF_TopCR",
-    call='scalefactor::electron::custom_e_vhmm({df}, {input}, "{custom_ele_sf_year_id}", "mvaTTH", "{ele_sf_varation}", {output}, "{custom_ele_sf_file}", "{ele_id_sf_name}")',
+    call='scalefactor::electron::promptMVA_e_vhmm({df}, {input}, "{ele_sf_year_id}", "{ele_sf_varation}", {output}, "{ele_sf_file}", "{ele_id_sf_name}")',
     input=[q.ele_Top_CR],
     output=[q.id_wgt_ele_mvatth_1],
     scopes=["nnmm_topcontrol"],
@@ -1451,7 +1451,7 @@ Ele_1_IDWP90_SF_eemm_below10 = Producer(
 )
 Ele_1_mvaTTH_SF_eemm = Producer(
     name="Ele_1_mvaTTH_SF_eemm",
-    call='scalefactor::electron::custom_e_vhmm({df}, {input}, "{custom_ele_sf_year_id}", "mvaTTH", "{ele_sf_varation}", {output}, "{custom_ele_sf_file}", "{ele_id_sf_name}")',
+    call='scalefactor::electron::promptMVA_e_vhmm({df}, {input}, "{ele_sf_year_id}", "{ele_sf_varation}", {output}, "{ele_sf_file}", "{ele_id_sf_name}")',
     input=[q.lepton_leadingp4_Z_uncorrected],
     output=[q.id_wgt_ele_mvatth_1],
     scopes=["eemm","eemm_cr"],
@@ -1488,7 +1488,7 @@ Ele_2_IDWP90_SF_eemm_below10 = Producer(
 )
 Ele_2_mvaTTH_SF_eemm = Producer(
     name="Ele_2_mvaTTH_SF_eemm",
-    call='scalefactor::electron::custom_e_vhmm({df}, {input}, "{custom_ele_sf_year_id}", "mvaTTH", "{ele_sf_varation}", {output}, "{custom_ele_sf_file}", "{ele_id_sf_name}")',
+    call='scalefactor::electron::promptMVA_e_vhmm({df}, {input}, "{ele_sf_year_id}", "{ele_sf_varation}", {output}, "{ele_sf_file}", "{ele_id_sf_name}")',
     input=[q.lepton_subleadingp4_Z_uncorrected],
     output=[q.id_wgt_ele_mvatth_2],
     scopes=["eemm","eemm_cr"],

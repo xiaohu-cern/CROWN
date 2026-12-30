@@ -1976,6 +1976,36 @@ ROOT::RDF::RNode reco_e_vhmm(ROOT::RDF::RNode df,
     return df1;
 }
 
+ROOT::RDF::RNode promptMVA_e_vhmm(ROOT::RDF::RNode df,
+                    const std::string &p4, const std::string &year_id,
+                    const std::string &variation,
+                    const std::string &id_output, const std::string &sf_file,
+                    const std::string &idAlgorithm) {
+    auto evaluator =
+        correction::CorrectionSet::from_file(sf_file)->at(idAlgorithm);
+    auto df1 = df.Define(
+        id_output,
+        [evaluator, year_id, idAlgorithm, variation](ROOT::Math::PtEtaPhiMVector &p4) {
+            const float &pt = p4.Pt();
+            const float &eta = p4.Eta();
+            const float &phi = p4.Phi();
+            double sf = 1.;
+            if (pt >= 10.0) {
+                if (year_id.find("2023") < year_id.length()) {
+                    sf = evaluator->evaluate({year_id, variation, "PromptMVA-Tight", eta, pt, phi});
+                } else {
+                    sf = evaluator->evaluate({year_id, variation, "PromptMVA-Tight", eta, pt});
+                }
+            } 
+            else {
+                sf = 1.;
+            }
+            return sf;
+        },
+        {p4});
+    return df1;
+}
+
 } // namespace electron
 namespace jet {
 /**
